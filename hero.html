@@ -1,0 +1,79 @@
+<!-- =============================================
+     sections/hero.html
+     Hero / landing section — typing animation,
+     profile photo, CTA buttons, social links.
+     ============================================= -->
+<section id="hero">
+  <!-- Background decorations -->
+  <div class="hero-bg-grid"></div>
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+
+  <div class="hero-content">
+    <!-- LEFT: text -->
+    <div class="hero-text">
+      <p class="hero-eyebrow"><span class="dot"></span> Available for work</p>
+
+      <h1 class="hero-name">
+        Hi, I'm <br />
+        <span class="name-accent">Ernest</span>
+      </h1>
+
+      <h2 class="hero-role">
+        I'm a <span id="typed-text"></span><span class="cursor-blink">|</span>
+      </h2>
+
+      <p class="hero-intro">
+        Final-year CS student &amp; full-stack developer building performant,
+        elegant web experiences — from pixel-perfect frontends to robust Node.js
+        backends.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">
+          View Projects <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#contact" class="btn-ghost">Contact Me</a>
+      </div>
+
+      <div class="hero-socials">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Email"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+
+    <!-- RIGHT: profile image -->
+    <div class="hero-image-wrap">
+      <div class="hero-image-frame">
+        <!--
+          TO ADD YOUR PHOTO:
+          Remove the <div class="profile-placeholder"> block below
+          and replace it with:
+          <img src="your-photo.jpg" alt="Ernest" />
+        -->
+        <div class="profile-placeholder">
+          <i class="fas fa-user"></i>
+          <p>Your Photo Here</p>
+          <span>"<img src="Photo.webp" alt="Ernest" /></span>
+        </div>
+      </div>
+
+      <!-- Floating badges -->
+      <div class="hero-badge badge1">
+        <i class="fas fa-code"></i> Full-Stack
+      </div>
+      <div class="hero-badge badge2">
+        <i class="fas fa-star"></i> 4.9 Rating
+      </div>
+
+      <!-- Decorative rings -->
+      <div class="floating-ring ring1"></div>
+      <div class="floating-ring ring2"></div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-hint"><span></span> Scroll</div>
+</section>

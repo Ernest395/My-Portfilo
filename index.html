@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ernest — Full-Stack Developer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Each section is loaded from its own file in /sections/ -->
+    <body>
+      <div id="navbar-container"></div>
+
+      <section id="hero"></section>
+      s
+      <section id="about"></section>
+
+      <section id="skills"></section>
+
+      <section id="projects"></section>
+
+      <section id="experience"></section>
+
+      <section id="contact"></section>
+
+      <div id="footer"></div>
+
+      <script src="script.js"></script>
+    </body>
+    <a href="#hero" class="back-top" id="back-top" aria-label="Back to top">
+      <i class="fas fa-chevron-up"></i>
+    </a>
+
+    <script>
+      /*
+       * sections-loader.js (inline)
+       * Fetches each HTML partial from /sections/ and injects it into
+       * the matching placeholder div. script.js runs after all sections load.
+       */
+      const sectionMap = [
+        { id: "section-nav", file: "sections/nav.html" },
+        { id: "section-hero", file: "sections/hero.html" },
+        { id: "section-logostrip", file: "sections/logostrip.html" },
+        { id: "section-about", file: "sections/about.html" },
+        { id: "section-skills", file: "sections/skills.html" },
+        { id: "section-projects", file: "sections/projects.html" },
+        { id: "section-experience", file: "sections/experience.html" },
+        { id: "section-contact", file: "sections/contact.html" },
+        { id: "section-footer", file: "sections/footer.html" },
+      ];
+
+      async function loadSections() {
+        const fetches = sectionMap.map(async ({ id, file }) => {
+          try {
+            const res = await fetch(file);
+            const html = await res.text();
+            document.getElementById(id).innerHTML = html;
+          } catch (err) {
+            console.warn(`Could not load ${file}:`, err);
+          }
+        });
+
+        await Promise.all(fetches);
+
+        // Load main script AFTER all sections are in the DOM
+        const script = document.createElement("script");
+        script.src = "script.js";
+        document.body.appendChild(script);
+      }
+
+      loadSections();
+    </script>
+  </body>
+</html>
